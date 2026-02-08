@@ -1,107 +1,124 @@
-  
- 
-  @font-face { 
+/* Keep your custom fonts */
+@font-face { 
     font-family: SeafordBold; 
     src: url(./font/SeafordBold.ttf); 
-    font-weight: normal; 
-    }    
-    
-  @font-face { 
+}    
+@font-face { 
     font-family: SeafordRg; 
     src: url(./font/SeafordRg.ttf); 
-    font-weight: normal; 
-    }
-
-    .container{
-      width: 1000px;
-      background-color: #fff;
-      margin: auto;
-
-    }
- h1 {
-    color: navy;
-    font-family: 'SeafordBold';
-    text-align: center;
-  }
-
-  h2 {
-    font-family: SeafordRg;
-    color: navy;
 }
 
-  p.myP{
+/* Base Styles */
+body {
+    font-family: SeafordRg, sans-serif;
+    background-color: #f4f7f6; /* Light professional gray */
+    margin: 0;
+    padding: 0;
+}
+
+/* PHASE 4: THE NEW DIV STRUCTURE STYLES */
+
+#header {
+    background-color: #ba0c2f; /* Ohio State Scarlet */
+    color: white;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+#header h1 {
+    color: white; /* Overriding your previous navy h1 for the header */
+    margin: 0;
+    font-family: 'SeafordBold';
+}
+
+#header nav {
+    margin-top: 15px;
+}
+
+#header nav a {
+    color: #ffd700; /* Gold color for links looks professional against navy */
+    text-decoration: none;
+    font-weight: bold;
+    margin: 0 10px;
+}
+
+/* This creates the side-by-side look */
+#body-section {
+    display: flex; 
+    max-width: 1100px;
+    margin: 30px auto;
+    gap: 25px;
+    padding: 0 20px;
+}
+
+#content {
+    flex: 3; /* Takes up 75% of the width */
+    background: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+#sidebar {
+    flex: 1; /* Takes up 25% of the width */
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    height: fit-content;
+}
+
+#footer {
+    background-color: #333;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+}
+
+/* --- KEEPING YOUR SPECIFIC ELEMENT STYLES --- */
+
+p.myP {
     color: brown;
     text-align: justify;
-   text-justify: inter-word;
-  }
+    text-justify: inter-word;
+}
 
-  p{
-    font-family: SeafordRg;
-    color: black;
-  }
+p.myP:hover { background-color: #f9f9f9; }
 
-  p.myP:hover{background-color: #ddd;}
-
-
- body {
-        font-family: SeafordRg;
-        background-color:white;
-      }
-
-
-
-td {
-    text-align: center;
-  }
-
-
-
-
-  ol:hover{background-color: #ddd;}
-
-ul:hover{background-color: #ddd;}
-
-ol { 
-    list-style: none; 
-    counter-reset: num; 
-} 
-
-ol li { 
-    counter-increment: num; 
-}  
-  ol li::before { 
-    content:counter(num) "."; 
-    color: blue;     
-} 
-
+img.myImage {
+    height: 150px;
+    width: 150px;
+    border-radius: 50%; /* This makes it the circle */
+    border: 3px solid white;
+    margin-bottom: 10px;
+    
+    /* ADD THESE TWO LINES */
+    object-fit: cover; 
+    object-position: top; /* Adjust to 'center' if 'top' cuts off your forehead */
+}
 
 #mytable {
-    font-family: SeafordRg;
+    width: 100%; /* Changed to 100% to fit the sidebar width */
     border-collapse: collapse;
-    width: 30%;
-  }
-  
-  #mytable td, #mytable th {
+}
+
+#mytable th {
+    background-color: #646a6e; /* Professional Gray */
+    color: white;
+}
+
+#mytable td {
     border: 1px solid #ddd;
     padding: 8px;
-  }
-  
-  #mytable tr:nth-child(even){background-color: #f2f2f2;}
-  
-  #mytable tr:hover {background-color: #ddd;}
-  
-  #mytable th {
-    padding-top: 12px;
-    padding-bottom: 12px;
     text-align: left;
-    background-color: grey;
-    color: white;
-  }
+}
 
-  label { display: inline-block; width: 100px; text-align: right; }
- 
- img.myImage{
-  height: 140px;
-  width: 150px;
-  border-radius: 50%;
- }
+/* Styled Lists */
+ol, ul { padding-left: 20px; }
+ol li::before { 
+    content: counter(num) "."; 
+    color: navy; 
+    font-weight: bold;
+    margin-right: 5px;
+}
